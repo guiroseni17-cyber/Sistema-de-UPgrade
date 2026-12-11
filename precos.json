@@ -1,0 +1,536 @@
+{
+  "versao": "2026-12-11",
+  "atualizadoEm": "11/12/2026",
+  "comboValor": 600,
+  "jurosTab": {
+    "2": 4,
+    "3": 5,
+    "4": 6,
+    "5": 7,
+    "6": 8.5,
+    "7": 9.5,
+    "8": 10.5,
+    "9": 11,
+    "10": 12,
+    "11": 13,
+    "12": 14,
+    "13": 15,
+    "14": 16,
+    "15": 17,
+    "16": 18,
+    "17": 19,
+    "18": 20
+  },
+  "precoPorEstado": {
+    "11 64GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 990
+    },
+    "11 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1190
+    },
+    "11 PRO 64GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1199.99
+    },
+    "11 PRO 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1499.99
+    },
+    "11 PRO MAX 64GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1799.99
+    },
+    "11 PRO MAX 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1899.99
+    },
+    "12 MINI 64GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1090
+    },
+    "12 MINI 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1290
+    },
+    "12 64GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1199.99
+    },
+    "12 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1399.99
+    },
+    "12 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1699.99
+    },
+    "12 PRO 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1990
+    },
+    "12 PRO 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2290
+    },
+    "12 PRO MAX 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2390
+    },
+    "12 PRO MAX 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2490
+    },
+    "13 MINI 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 1799.99
+    },
+    "13 128GB": {
+      "Novo (Lacrado)": 3399.99,
+      "Semi-novo": 1990
+    },
+    "13 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2290
+    },
+    "13 PRO 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2390
+    },
+    "13 PRO 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2899
+    },
+    "13 PRO MAX 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2890
+    },
+    "13 PRO MAX 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 3190
+    },
+    "14 128GB": {
+      "Novo (Lacrado)": 3699.99,
+      "Semi-novo": 2190
+    },
+    "14 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2590
+    },
+    "14 PLUS 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2390
+    },
+    "14 PLUS 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2690
+    },
+    "14 PRO 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2990
+    },
+    "14 PRO 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 3290
+    },
+    "14 PRO MAX 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 3190
+    },
+    "14 PRO MAX 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 3590
+    },
+    "15 128GB": {
+      "Novo (Lacrado)": 4090,
+      "Semi-novo": 2890
+    },
+    "15 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 3290
+    },
+    "15 PLUS 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 2990
+    },
+    "15 PRO 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 3690
+    },
+    "15 PRO 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 3899
+    },
+    "15 PRO MAX 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 4290
+    },
+    "15 PRO MAX 512GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 4590
+    },
+    "16 128GB": {
+      "Novo (Lacrado)": 4390,
+      "Semi-novo": 3790
+    },
+    "16 PRO 128GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 4390
+    },
+    "16 PRO 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 4890
+    },
+    "16 PRO MAX 256GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 5090
+    },
+    "16 PRO MAX 512GB": {
+      "Novo (Lacrado)": 0,
+      "Semi-novo": 5599.99
+    },
+    "17 256GB": {
+      "Novo (Lacrado)": 5390,
+      "Semi-novo": 0
+    },
+    "17 AIR 256GB": {
+      "Novo (Lacrado)": 5790,
+      "Semi-novo": 0
+    },
+    "17 PRO 256GB - Laranja": {
+      "Novo (Lacrado)": 6690,
+      "Semi-novo": 0
+    },
+    "17 PRO 256GB - Azul": {
+      "Novo (Lacrado)": 6990,
+      "Semi-novo": 0
+    },
+    "17 PRO 256GB - Silver": {
+      "Novo (Lacrado)": 6990,
+      "Semi-novo": 0
+    },
+    "17 PRO MAX 256GB - Laranja": {
+      "Novo (Lacrado)": 7399.99,
+      "Semi-novo": 0
+    },
+    "17 PRO MAX 256GB - Azul": {
+      "Novo (Lacrado)": 7499.99,
+      "Semi-novo": 0
+    },
+    "17 PRO MAX 256GB - Silver": {
+      "Novo (Lacrado)": 7399.99,
+      "Semi-novo": 0
+    }
+  },
+  "tabelaEntrada": {
+    "11 64GB": {
+      "A": 600,
+      "B": 100,
+      "bateria": 150,
+      "tela": 250,
+      "tampa": 150
+    },
+    "11 128GB": {
+      "A": 700,
+      "B": 100,
+      "bateria": 150,
+      "tela": 250,
+      "tampa": 150
+    },
+    "11 PRO 64GB": {
+      "A": 700,
+      "B": 200,
+      "bateria": 150,
+      "tela": 300,
+      "tampa": 150
+    },
+    "11 PRO 256GB": {
+      "A": 800,
+      "B": 200,
+      "bateria": 150,
+      "tela": 300,
+      "tampa": 150
+    },
+    "11 PRO MAX 64GB": {
+      "A": 900,
+      "B": 200,
+      "bateria": 150,
+      "tela": 350,
+      "tampa": 150
+    },
+    "11 PRO MAX 256GB": {
+      "A": 1000,
+      "B": 200,
+      "bateria": 150,
+      "tela": 350,
+      "tampa": 150
+    },
+    "12 MINI 64GB": {
+      "A": 600,
+      "B": 200,
+      "bateria": 150,
+      "tela": 350,
+      "tampa": 150
+    },
+    "12 MINI 128GB": {
+      "A": 800,
+      "B": 200,
+      "bateria": 150,
+      "tela": 350,
+      "tampa": 150
+    },
+    "12 64GB": {
+      "A": 800,
+      "B": 200,
+      "bateria": 150,
+      "tela": 350,
+      "tampa": 150
+    },
+    "12 128GB": {
+      "A": 1000,
+      "B": 200,
+      "bateria": 150,
+      "tela": 350,
+      "tampa": 150
+    },
+    "12 256GB": {
+      "A": 1100,
+      "B": 200,
+      "bateria": 150,
+      "tela": 350,
+      "tampa": 150
+    },
+    "12 PRO 128GB": {
+      "A": 1400,
+      "B": 200,
+      "bateria": 200,
+      "tela": 400,
+      "tampa": 200
+    },
+    "12 PRO 256GB": {
+      "A": 1500,
+      "B": 200,
+      "bateria": 200,
+      "tela": 400,
+      "tampa": 200
+    },
+    "12 PRO MAX 128GB": {
+      "A": 1600,
+      "B": 200,
+      "bateria": 200,
+      "tela": 500,
+      "tampa": 200
+    },
+    "12 PRO MAX 256GB": {
+      "A": 1700,
+      "B": 200,
+      "bateria": 200,
+      "tela": 500,
+      "tampa": 200
+    },
+    "13 MINI 128GB": {
+      "A": 1000,
+      "B": 200,
+      "bateria": 200,
+      "tela": 450,
+      "tampa": 200
+    },
+    "13 128GB": {
+      "A": 1500,
+      "B": 200,
+      "bateria": 200,
+      "tela": 450,
+      "tampa": 200
+    },
+    "13 256GB": {
+      "A": 1600,
+      "B": 200,
+      "bateria": 200,
+      "tela": 450,
+      "tampa": 200
+    },
+    "13 PRO 128GB": {
+      "A": 1800,
+      "B": 200,
+      "bateria": 200,
+      "tela": 750,
+      "tampa": 300
+    },
+    "13 PRO 256GB": {
+      "A": 1950,
+      "B": 200,
+      "bateria": 200,
+      "tela": 750,
+      "tampa": 300
+    },
+    "13 PRO MAX 128GB": {
+      "A": 2200,
+      "B": 200,
+      "bateria": 250,
+      "tela": 900,
+      "tampa": 300
+    },
+    "13 PRO MAX 256GB": {
+      "A": 2400,
+      "B": 200,
+      "bateria": 250,
+      "tela": 900,
+      "tampa": 300
+    },
+    "14 128GB": {
+      "A": 1700,
+      "B": 200,
+      "bateria": 200,
+      "tela": 600,
+      "tampa": 300
+    },
+    "14 256GB": {
+      "A": 1900,
+      "B": 200,
+      "bateria": 200,
+      "tela": 600,
+      "tampa": 300
+    },
+    "14 PLUS 128GB": {
+      "A": 1700,
+      "B": 200,
+      "bateria": 200,
+      "tela": 600,
+      "tampa": 300
+    },
+    "14 PLUS 256GB": {
+      "A": 1900,
+      "B": 200,
+      "bateria": 200,
+      "tela": 600,
+      "tampa": 300
+    },
+    "14 PRO 128GB": {
+      "A": 2300,
+      "B": 300,
+      "bateria": 250,
+      "tela": 750,
+      "tampa": 300
+    },
+    "14 PRO 256GB": {
+      "A": 2450,
+      "B": 300,
+      "bateria": 250,
+      "tela": 750,
+      "tampa": 300
+    },
+    "14 PRO MAX 128GB": {
+      "A": 2600,
+      "B": 300,
+      "bateria": 300,
+      "tela": 1300,
+      "tampa": 300
+    },
+    "14 PRO MAX 256GB": {
+      "A": 2800,
+      "B": 300,
+      "bateria": 300,
+      "tela": 1300,
+      "tampa": 300
+    },
+    "15 128GB": {
+      "A": 2300,
+      "B": 300,
+      "bateria": 300,
+      "tela": 1100,
+      "tampa": 300
+    },
+    "15 256GB": {
+      "A": 2500,
+      "B": 300,
+      "bateria": 300,
+      "tela": 1100,
+      "tampa": 300
+    },
+    "15 PLUS 128GB": {
+      "A": 2400,
+      "B": 300,
+      "bateria": 300,
+      "tela": 1100,
+      "tampa": 300
+    },
+    "15 PRO 128GB": {
+      "A": 2800,
+      "B": 400,
+      "bateria": 350,
+      "tela": 1400,
+      "tampa": 400
+    },
+    "15 PRO 256GB": {
+      "A": 3000,
+      "B": 400,
+      "bateria": 350,
+      "tela": 1400,
+      "tampa": 400
+    },
+    "15 PRO MAX 256GB": {
+      "A": 3500,
+      "B": 400,
+      "bateria": 350,
+      "tela": 1700,
+      "tampa": 400
+    },
+    "15 PRO MAX 512GB": {
+      "A": 3800,
+      "B": 400,
+      "bateria": 350,
+      "tela": 1700,
+      "tampa": 400
+    },
+    "16 128GB": {
+      "A": 3200,
+      "B": 400,
+      "bateria": 350,
+      "tela": 1200,
+      "tampa": 400
+    },
+    "16 PRO 128GB": {
+      "A": 3600,
+      "B": 400,
+      "bateria": 400,
+      "tela": 1600,
+      "tampa": 400
+    },
+    "16 PRO 256GB": {
+      "A": 3800,
+      "B": 400,
+      "bateria": 400,
+      "tela": 1600,
+      "tampa": 400
+    },
+    "16 PRO MAX 256GB": {
+      "A": 4500,
+      "B": 400,
+      "bateria": 400,
+      "tela": 1800,
+      "tampa": 500
+    },
+    "17 256GB": {
+      "A": 4000,
+      "B": 400,
+      "bateria": 800,
+      "tela": 3000,
+      "tampa": 700
+    },
+    "17 PRO 256GB": {
+      "A": 5600,
+      "B": 400,
+      "bateria": 800,
+      "tela": 3000,
+      "tampa": 700
+    },
+    "17 PRO MAX 256GB": {
+      "A": 5900,
+      "B": 400,
+      "bateria": 800,
+      "tela": 3000,
+      "tampa": 700
+    }
+  }
+}

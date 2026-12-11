@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conexão iPhone • Command Desk Kommo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <div class="brand">
+            <div class="brand-mark">CI</div>
+            <div>
+                <span class="brand-name">Conexão iPhone • Command Desk</span>
+                <span class="brand-loc">Helbor Trilogy • Atendimento Kommo CRM</span>
+            </div>
+        </div>
+
+        <nav class="nav-pills">
+            <button type="button" class="pill-tab active" data-view="view-upgrade">⚡ Simulador & Troca</button>
+            <button type="button" class="pill-tab" data-view="view-parcelas">💳 Parcelas 1x–18x</button>
+            <button type="button" class="pill-tab" data-view="view-comparador">⚖️ Comparar 2 Opções</button>
+            <button type="button" class="pill-tab" data-view="view-tabela">⚙️ Tabela de Preços</button>
+            <button type="button" class="pill-tab" data-view="view-historico">🕘 Histórico <span class="badge-count" id="badgeHistorico">0</span></button>
+        </nav>
+
+        <button type="button" class="btn-reset-top" id="resetButton">↺ Zerar Atendimento</button>
+    </div>
+</header>
+
+<div id="avisoPrecos" class="aviso-precos" style="display:none;"></div>
+
+<main class="container">
+    <!-- VIEW 1: COMMAND DESK (VENDA + TROCA + KOMMO) -->
+    <section id="view-upgrade" class="view-section active">
+        <div class="command-grid">
+            <!-- ZONA 1: CATÁLOGO DE VENDA -->
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">1. Aparelho Desejado (Venda)</span>
+                    <span class="tag-pill" id="badgeEstadoVenda">Novo (Lacrado)</span>
+                </div>
+
+                <div class="state-switch">
+                    <button type="button" class="state-opt active" data-estado="Novo (Lacrado)">✨ Novo (Lacrado)</button>
+                    <button type="button" class="state-opt" data-estado="Semi-novo">📱 Semi-novo</button>
+                </div>
+                <input type="hidden" id="estadoCompra" value="Novo (Lacrado)">
+
+                <div class="search-wrap">
+                    <input type="search" id="buscaVenda" placeholder="Buscar modelo de venda (ex: 15 pro, 256, laranja)...">
+                    <span class="kbd-hint">/</span>
+                </div>
+
+                <div class="chip-strip" id="chipsVenda">
+                    <button type="button" class="gen-chip active" data-fam="">Todos</button>
+                    <button type="button" class="gen-chip" data-fam="11">11</button>
+                    <button type="button" class="gen-chip" data-fam="12">12</button>
+                    <button type="button" class="gen-chip" data-fam="13">13</button>
+                    <button type="button" class="gen-chip" data-fam="14">14</button>
+                    <button type="button" class="gen-chip" data-fam="15">15</button>
+                    <button type="button" class="gen-chip" data-fam="16">16</button>
+                    <button type="button" class="gen-chip" data-fam="17">17</button>
+                </div>
+
+                <div class="model-catalog" id="gridModelosVenda"></div>
+
+                <!-- Acessórios e Condições -->
+                <div class="sub-section">
+                    <span class="lbl-small">Acessórios & Adicionais</span>
+                    <div class="grid-2">
+                        <label class="check-pill"><input type="checkbox" class="acessorio" value="150" data-nome="Fonte Original 20W"> Fonte 20W (+R$150)</label>
+                        <label class="check-pill"><input type="checkbox" class="acessorio" value="100" data-nome="Kit Película + Capa"> Kit Proteção (+R$100)</label>
+                        <label class="check-pill"><input type="checkbox" class="acessorio" value="350" data-nome="Blindagem"> Blindagem (+R$350)</label>
+                        <label class="check-pill"><input type="checkbox" class="acessorio" value="300" data-nome="Garantia Extendida 1 Ano"> Garantia 1 Ano (+R$300)</label>
+                        <label class="check-pill"><input type="checkbox" class="acessorio" value="150" data-nome="Garantia Extendida 6 Meses"> Garantia 6M (+R$150)</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZONA 2: AVALIAÇÃO DE TROCA & PAGAMENTO -->
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">2. Aparelho na Troca (Entrada)</span>
+                    <span class="tag-pill emerald" id="tagTrocaAtiva">Sem troca</span>
+                </div>
+
+                <div class="search-wrap">
+                    <input type="search" id="buscaEntrada" placeholder="Buscar aparelho do cliente (ex: 13 pro, 128)...">
+                </div>
+
+                <div class="chip-strip" id="chipsEntrada">
+                    <button type="button" class="gen-chip emerald active" data-fam="">Todos</button>
+                    <button type="button" class="gen-chip emerald" data-fam="11">11</button>
+                    <button type="button" class="gen-chip emerald" data-fam="12">12</button>
+                    <button type="button" class="gen-chip emerald" data-fam="13">13</button>
+                    <button type="button" class="gen-chip emerald" data-fam="14">14</button>
+                    <button type="button" class="gen-chip emerald" data-fam="15">15</button>
+                    <button type="button" class="gen-chip emerald" data-fam="16">16</button>
+                    <button type="button" class="gen-chip emerald" data-fam="17">17</button>
+                </div>
+
+                <div class="model-catalog" id="gridModelosEntrada" style="max-height: 255px;"></div>
+
+                <div id="resumoAvaliacao" class="trade-summary-strip">
+                    <span id="detalhesAvaliacao">Base: R$ 0,00</span>
+                    <strong id="valorPagoAvaliacao">Pago: R$ 0,00</strong>
+                </div>
+
+                <div id="condicoes" class="grid-2" style="margin-top: 8px; display: none;"></div>
+
+                <div class="sub-section">
+                    <div class="grid-3">
+                        <div>
+                            <label class="lbl-small" for="variacao">Ajuste Troca</label>
+                            <input type="number" id="variacao" value="0" placeholder="+/- R$">
+                        </div>
+                        <div>
+                            <label class="lbl-small" for="entradaPix">Entrada PIX</label>
+                            <input type="number" id="entradaPix" value="0" min="0">
+                        </div>
+                        <div>
+                            <label class="lbl-small" for="desconto">Desconto</label>
+                            <input type="number" id="desconto" value="0" min="0">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <label class="lbl-small" for="forma">Parcela destaque no resumo</label>
+                        <select id="forma">
+                            <option value="1">À vista (Dinheiro/Pix)</option>
+                            <option value="2">2x no Cartão</option>
+                            <option value="3">3x no Cartão</option>
+                            <option value="4">4x no Cartão</option>
+                            <option value="5">5x no Cartão</option>
+                            <option value="6">6x no Cartão</option>
+                            <option value="7">7x no Cartão</option>
+                            <option value="8">8x no Cartão</option>
+                            <option value="9">9x no Cartão</option>
+                            <option value="10">10x no Cartão</option>
+                            <option value="11">11x no Cartão</option>
+                            <option value="12">12x no Cartão</option>
+                            <option value="13">13x no Cartão</option>
+                            <option value="14">14x no Cartão</option>
+                            <option value="15">15x no Cartão</option>
+                            <option value="16">16x no Cartão</option>
+                            <option value="17">17x no Cartão</option>
+                            <option value="18">18x no Cartão</option>
+                        </select>
+                    </div>
+
+                    <!-- Cálculo Reverso -->
+                    <div class="reverse-card">
+                        <div class="reverse-title">🎯 Cálculo Reverso (Parcela que cabe no bolso)</div>
+                        <div class="grid-2">
+                            <input type="number" id="parcelaAlvo" min="0" placeholder="Parcela alvo (ex: 220)">
+                            <select id="prazoAlvo">
+                                <option value="18" selected>Em 18x</option>
+                                <option value="12">Em 12x</option>
+                                <option value="10">Em 10x</option>
+                                <option value="6">Em 6x</option>
+                            </select>
+                        </div>
+                        <div id="resultadoReverso" class="reverse-out">
+                            <span id="textoReverso">PIX: R$ 0,00</span>
+                            <button type="button" class="btn-mini" id="btnAplicarPixReverso">Aplicar PIX</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZONA 3: RESUMO & SCRIPT KOMMO -->
+            <div class="sticky-desk">
+                <div class="total-hero">
+                    <div class="hero-caption">
+                        <span>Saldo Final a Pagar</span>
+                        <span id="heroModeloNome">Nenhum selecionado</span>
+                    </div>
+                    <div class="hero-big" id="displayFinal">R$ 0,00</div>
+                    <div class="hero-parc" id="displayParcela">Ou 1x de R$ 0,00</div>
+                </div>
+
+                <label class="upsell-bar">
+                    <div>
+                        <strong style="color:#6ee7b7; display:block;">🛡️ Incluir Sugestão Combo Proteção (+R$ <span id="rotuloComboValor">600</span>)</strong>
+                        <span style="color:#a7f3d0; font-size:11px;">Fonte 20W + Kit Capa/Película + Blindagem</span>
+                    </div>
+                    <input type="checkbox" id="incluirUpsellCombo">
+                </label>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">💬 Script para o Cliente (Kommo)</span>
+                    </div>
+                    <textarea id="textoSimulacao" class="kommo-box" rows="11" readonly placeholder="Clique em um modelo na coluna 1 para gerar a cotação..."></textarea>
+                    <button type="button" class="btn-copy-main" onclick="copiarTexto('textoSimulacao', this, '✓ Orçamento Copiado!')">📋 Copiar para Chat do Kommo</button>
+
+                    <div style="margin-top: 12px;">
+                        <span class="lbl-small">Nota Interna do Lead</span>
+                        <textarea id="textoNotaInterna" class="kommo-box" rows="2" readonly style="font-size:11px;"></textarea>
+                        <button type="button" class="btn-copy-note" onclick="copiarTexto('textoNotaInterna', this, '✓ Nota Interna Copiada!')">📌 Copiar Nota Interna</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW 2: CALCULADORA DE PARCELAS -->
+    <section id="view-parcelas" class="view-section">
+        <div class="two-col-view">
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">💳 Simulador Rápido de Parcelamento (1x a 18x)</span>
+                    <span class="tag-pill" id="qtdParcelasMarcadas">2 marcadas</span>
+                </div>
+
+                <label class="lbl-small" for="valorParcelamento">Valor à vista (R$)</label>
+                <input type="number" id="valorParcelamento" step="0.01" placeholder="Ex: 3399.99 ou 3000">
+
+                <div class="chip-strip" style="margin-top: 10px;">
+                    <button type="button" class="gen-chip" onclick="setParcelasSelecionadas([12, 18])">12x e 18x</button>
+                    <button type="button" class="gen-chip" onclick="setParcelasSelecionadas([6, 10, 12, 18])">6x / 10x / 12x / 18x</button>
+                    <button type="button" class="gen-chip" onclick="setParcelasSelecionadas([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18])">Marcar Todas</button>
+                    <button type="button" class="gen-chip" onclick="setParcelasSelecionadas([])">Limpar</button>
+                </div>
+
+                <div id="listaCheckboxesParcelas" class="grid-3" style="margin-top: 10px;"></div>
+            </div>
+
+            <div class="sticky-desk">
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">💬 Texto Gerado para o Kommo</span>
+                    </div>
+                    <textarea id="textoParcelamento" class="kommo-box" rows="6" readonly placeholder="Digite um valor à vista..."></textarea>
+                    <button type="button" class="btn-copy-main" onclick="copiarTexto('textoParcelamento', this, '✓ Texto Copiado!')">📋 Copiar Texto de Parcelas</button>
+                    <button type="button" class="btn-reset-top" style="width:100%; margin-top:8px;" onclick="limparCalculadoraParcelas()">Limpar Valor</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW 3: COMPARADOR DE 2 OPÇÕES -->
+    <section id="view-comparador" class="view-section">
+        <div class="two-col-view">
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">⚖️ Comparar 2 Opções Lado a Lado</span>
+                    <span class="tag-pill emerald">Usa o aparelho de troca selecionado</span>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl-small" for="compEstadoA">Estado Opção 1</label>
+                        <select id="compEstadoA">
+                            <option value="Novo (Lacrado)">Novo (Lacrado)</option>
+                            <option value="Semi-novo">Semi-novo</option>
+                        </select>
+                        <label class="lbl-small" for="compModeloA" style="margin-top:10px;">Modelo Opção 1</label>
+                        <select id="compModeloA"></select>
+                    </div>
+                    <div>
+                        <label class="lbl-small" for="compEstadoB">Estado Opção 2</label>
+                        <select id="compEstadoB">
+                            <option value="Novo (Lacrado)">Novo (Lacrado)</option>
+                            <option value="Semi-novo">Semi-novo</option>
+                        </select>
+                        <label class="lbl-small" for="compModeloB" style="margin-top:10px;">Modelo Opção 2</label>
+                        <select id="compModeloB"></select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sticky-desk">
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">💬 Proposta Comparativa</span>
+                    </div>
+                    <textarea id="textoComparador" class="kommo-box" rows="12" readonly></textarea>
+                    <button type="button" class="btn-copy-main" onclick="copiarTexto('textoComparador', this, '✓ Comparativo Copiado!')">📋 Copiar Comparativo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW 4: EDITOR DE TABELA DE PREÇOS -->
+    <section id="view-tabela" class="view-section">
+        <div class="panel">
+            <div class="panel-head" style="flex-wrap:wrap;">
+                <span class="panel-title">⚙️ Editor de Tabela de Preços (Preços da Equipe • precos.json)</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="gen-chip" onclick="exportarTabelaJSON()">⬇️ Exportar JSON</button>
+                    <button type="button" class="gen-chip" onclick="document.getElementById('inputImportarJSON').click()">⬆️ Importar JSON</button>
+                    <button type="button" class="btn-reset-top" onclick="restaurarTabelaPadrao()">↺ Restaurar Padrão</button>
+                    <input type="file" id="inputImportarJSON" accept=".json" style="display:none;">
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 10px;">
+                <div>
+                    <label class="lbl-small" for="filtroEditorTabela">Filtrar modelo</label>
+                    <input type="search" id="filtroEditorTabela" placeholder="Ex: 15 pro, 16, 13..." style="width:100%; background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:9px 12px; color:var(--text-main);">
+                </div>
+                <div>
+                    <label class="lbl-small" for="modoEditorTabela">Tabela</label>
+                    <select id="modoEditorTabela">
+                        <option value="venda">Preços de Venda (Novo Lacrado & Semi-novo)</option>
+                        <option value="troca">Avaliação na Troca (Cat. A e Descontos)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="add-model-box" id="painelConfig"></div>
+
+            <form class="add-model-box" id="formNovoModelo" autocomplete="off">
+                <div class="add-head">
+                    <span class="add-title">➕ Adicionar Novo Modelo</span>
+                    <span style="font-size:11px; color:var(--text-muted);">Digite sem "iPhone" — ex: 16 PRO 512GB, 17 PRO 512GB - Azul</span>
+                </div>
+                <label class="lbl-small" for="novoModeloNome">Nome do modelo</label>
+                <input type="text" id="novoModeloNome" placeholder="Ex: 16 PRO MAX 1TB" maxlength="60" required>
+
+                <div class="add-group" id="grupoNovoVenda">
+                    <label class="add-toggle"><input type="checkbox" id="novoIncluirVenda" checked> Incluir na tabela de Venda</label>
+                    <div class="add-fields">
+                        <div>
+                            <label class="lbl-small" for="novoPrecoNovo">Novo (Lacrado) R$</label>
+                            <input type="number" id="novoPrecoNovo" step="0.01" min="0" value="0">
+                        </div>
+                        <div>
+                            <label class="lbl-small" for="novoPrecoSemi">Semi-novo R$</label>
+                            <input type="number" id="novoPrecoSemi" step="0.01" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-group disabled" id="grupoNovoTroca">
+                    <label class="add-toggle"><input type="checkbox" id="novoIncluirTroca"> Incluir na Avaliação de Troca</label>
+                    <div class="add-fields">
+                        <div>
+                            <label class="lbl-small" for="novoTrocaA">Base Cat. A</label>
+                            <input type="number" id="novoTrocaA" step="1" min="0" value="0">
+                        </div>
+                        <div>
+                            <label class="lbl-small" for="novoTrocaB">Cat. B</label>
+                            <input type="number" id="novoTrocaB" step="1" min="0" value="0">
+                        </div>
+                        <div>
+                            <label class="lbl-small" for="novoTrocaBateria">Bateria</label>
+                            <input type="number" id="novoTrocaBateria" step="1" min="0" value="0">
+                        </div>
+                        <div>
+                            <label class="lbl-small" for="novoTrocaTela">Tela</label>
+                            <input type="number" id="novoTrocaTela" step="1" min="0" value="0">
+                        </div>
+                        <div>
+                            <label class="lbl-small" for="novoTrocaTampa">Tampa</label>
+                            <input type="number" id="novoTrocaTampa" step="1" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-actions">
+                    <button type="submit" class="btn-add-model">➕ Adicionar Modelo</button>
+                    <span class="add-msg" id="msgNovoModelo" role="status"></span>
+                </div>
+            </form>
+
+            <div id="statusSalvarTabela" style="font-size:11px; color:#6ee7b7;">✓ Alterações salvas automaticamente no navegador.</div>
+            <div style="overflow-x:auto;">
+                <table class="editor-table" id="tabelaEditorContainer"></table>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW 5: HISTÓRICO -->
+    <section id="view-historico" class="view-section">
+        <div class="panel">
+            <div class="panel-head">
+                <span class="panel-title">🕘 Últimas Propostas Copiadas na Sessão</span>
+                <button type="button" class="btn-reset-top" onclick="limparHistorico()">Limpar Histórico</button>
+            </div>
+            <div id="listaHistorico">
+                <p style="font-size:13px; color:var(--text-muted); margin:0;">Nenhuma proposta copiada ainda.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
