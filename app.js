@@ -261,29 +261,72 @@ function getEntradaEfetivaAtual() {
     return { modeloEntrada: modeloEntradaSelecionado, valorBaseEntrada, penalidades, ajusteEntrada, entradaEfetiva };
 }
 
+function taxaDoPrazo(n) {
+    if (n <= 1) return 0;
+    return jurosTab[n] ?? 12;
+}
+
+function calcularReversoPrazo(saldoAntesPix, parcelaAlvo, n) {
+    const taxa = taxaDoPrazo(n);
+    const saldoFinanciavelMax = (parcelaAlvo * n) / (1 + taxa / 100);
+    const pix = Math.max(0, Math.ceil(saldoAntesPix - saldoFinanciavelMax));
+    const financiado = Math.max(0, saldoAntesPix - pix);
+    const parcelaReal = (financiado * (1 + taxa / 100)) / n;
+    return { n, pix, financiado, parcelaReal };
+}
+
+function aplicarReversoPrazo(n) {
+    const saldo = ultimoSaldoReverso;
+    const parcelaAlvo = parseFloat(document.getElementById('parcelaAlvo').value) || 0;
+    if (parcelaAlvo <= 0 || saldo <= 0) return;
+    document.getElementById('prazoAlvo').value = n;
+    document.getElementById('entradaPix').value = calcularReversoPrazo(saldo, parcelaAlvo, n).pix;
+    document.getElementById('forma').value = n;
+    atualizarValores();
+}
+
+let ultimoSaldoReverso = 0;
+
 function atualizarCalculoReverso(saldoAntesPix) {
     const parcelaAlvo = parseFloat(document.getElementById('parcelaAlvo').value) || 0;
     const prazoAlvo = parseInt(document.getElementById('prazoAlvo').value) || 18;
     const box = document.getElementById('resultadoReverso');
+    const tabela = document.getElementById('tabelaReverso');
+    ultimoSaldoReverso = saldoAntesPix;
 
     if (parcelaAlvo <= 0 || saldoAntesPix <= 0) {
         box.style.display = 'none';
+        tabela.style.display = 'none';
         pixReversoCalculado = 0;
         return;
     }
 
-    const taxa = jurosTab[prazoAlvo] || 12;
-    const saldoFinanciavelMax = (parcelaAlvo * prazoAlvo) / (1 + taxa / 100);
-    const pixNecessario = Math.max(0, Math.ceil(saldoAntesPix - saldoFinanciavelMax));
-    pixReversoCalculado = pixNecessario;
+    const r = calcularReversoPrazo(saldoAntesPix, parcelaAlvo, prazoAlvo);
+    pixReversoCalculado = r.pix;
 
     box.style.display = 'flex';
     const textoEl = document.getElementById('textoReverso');
-    if (pixNecessario === 0) {
+    if (r.pix === 0) {
         textoEl.innerHTML = `Em ${prazoAlvo}x já cabe na parcela!`;
     } else {
-        textoEl.innerHTML = `PIX necessário: <strong>R$ ${formatarMoedaBR(pixNecessario)}</strong> (${prazoAlvo}x de R$ ${formatarMoedaBR(parcelaAlvo)})`;
+        textoEl.innerHTML = `PIX necessário: <strong>R$ ${formatarMoedaBR(r.pix)}</strong> (${prazoAlvo}x de R$ ${formatarMoedaBR(parcelaAlvo)})`;
     }
+
+    let linhas = '';
+    for (let n = 1; n <= 18; n++) {
+        const x = calcularReversoPrazo(saldoAntesPix, parcelaAlvo, n);
+        const cabe = x.pix === 0;
+        linhas += `<tr class="${n === prazoAlvo ? 'sel' : ''}" onclick="aplicarReversoPrazo(${n})" title="Clique para aplicar ${n}x">
+            <td>${n}x</td>
+            <td class="${cabe ? 'ok' : ''}">${cabe ? 'Já cabe' : 'R$ ' + formatarMoedaBR(x.pix)}</td>
+            <td>R$ ${formatarMoedaBR(x.parcelaReal)}</td>
+        </tr>`;
+    }
+    tabela.innerHTML = `<table>
+        <thead><tr><th>Prazo</th><th>PIX necessário</th><th>Parcela final</th></tr></thead>
+        <tbody>${linhas}</tbody></table>
+        <div class="reverse-hint">Parcela alvo: R$ ${formatarMoedaBR(parcelaAlvo)} · clique numa linha para aplicar PIX + prazo</div>`;
+    tabela.style.display = 'block';
 }
 
 function atualizarValores() {
